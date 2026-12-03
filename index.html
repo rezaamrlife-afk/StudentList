@@ -1836,32 +1836,23 @@ document.getElementById("refresh-btn").addEventListener("click", async () => {
    START
    ========================================================= */
 
+
 buildDots();
+
+// Disable navigation between the four slides
+document.querySelectorAll("#nav-dots .dot").forEach(dot => {
+  dot.style.pointerEvents = "none";
+  dot.style.cursor = "default";
+});
+
+// Prevent automatic slide changes
+paused = true;
+document.getElementById("pause-btn").disabled = true;
+
 loadData();
 resetTimer();
 requestAnimationFrame(tick);
 
-document.addEventListener('DOMContentLoaded', function () {
-
-  // Disable navigation buttons
-  document.querySelectorAll(
-    '.next-btn, .next-page, [data-next], button[type="button"]'
-  ).forEach(function (button) {
-    button.addEventListener('click', function (event) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-    }, true);
-  });
-
-  // Prevent navigation through links
-  document.querySelectorAll('a[href]').forEach(function (link) {
-    link.addEventListener('click', function (event) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-    }, true);
-  });
-
-});
 
 </script>
 </body>
